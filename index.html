@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portfolio — Home</title>
+    <meta name="description" content="Personal portfolio showcasing projects, skills and contact information." />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#0f1724; --card:#0b1220; --muted:#98a0b3; --accent:#6ee7b7; --glass: rgba(255,255,255,0.03);
+            --radius:12px; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; background:linear-gradient(180deg,#071028 0%, #07111b 60%);
+            color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+            padding:28px;
+        }
+
+        .container{max-width:1100px;margin:0 auto;}
+
+        header{
+            display:flex;align-items:center;justify-content:space-between;margin-bottom:34px;
+        }
+        .brand{display:flex;gap:12px;align-items:center}
+        .logo{
+            width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#3dd9ff);
+            display:flex;align-items:center;justify-content:center;font-weight:700;color:#04202a;
+            box-shadow:0 6px 18px rgba(0,0,0,0.5)
+        }
+        nav{display:flex;gap:18px;align-items:center}
+        nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+        nav a.primary{background:var(--accent);color:#04202a;padding:8px 12px;border-radius:8px}
+
+        /* Hero */
+        .hero{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:center;margin-bottom:28px}
+        .card{background:var(--card);border-radius:var(--radius);padding:22px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+        .intro h1{margin:0 0 10px 0;font-size:32px;line-height:1.05}
+        .intro p{margin:0;color:var(--muted);font-size:15px}
+        .cta{margin-top:18px;display:flex;gap:10px}
+        .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+        .btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+        .btn.primary{background:var(--accent);color:#04202a}
+
+        .profile{
+            display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:18px;
+            background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);
+        }
+        .avatar{width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,#0ea5a0,#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700}
+        .meta{color:var(--muted);font-size:13px}
+
+        /* Projects */
+        .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+        .project{padding:16px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+        .project h3{margin:0 0 6px 0;font-size:16px}
+        .project p{margin:0;color:var(--muted);font-size:13px}
+
+        /* Skills & Contact */
+        .two-col{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+        .skills li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+        .bar{background:rgba(255,255,255,0.04);height:8px;border-radius:8px;overflow:hidden;margin-top:6px}
+        .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3dd9ff);width:0}
+
+        form label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+        form input,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+        form textarea{min-height:110px;resize:vertical}
+
+        footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+        @media (max-width:880px){
+            .hero,.two-col{grid-template-columns:1fr}
+            nav{display:none}
+            header{gap:14px}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">
+                <div class="logo">JD</div>
+                <div>
+                    <div style="font-weight:700">John Doe</div>
+                    <div style="font-size:12px;color:var(--muted)">Frontend Developer</div>
+                </div>
+            </div>
+
+            <nav aria-label="Main navigation">
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact" class="primary">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="card intro">
+                <h1>Hi, I'm John — I build delightful web experiences.</h1>
+                <p>I'm a frontend developer focused on building accessible, performant interfaces and components. I love working with JavaScript, modern CSS and small teams.</p>
+
+                <div class="cta">
+                    <button class="btn primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+                    <a class="btn outline" href="#" download="John-Doe-CV.pdf">Download CV</a>
+                </div>
+
+                <div style="margin-top:18px" aria-hidden="true">
+                    <strong style="font-size:13px">Featured:</strong>
+                    <div style="margin-top:8px" class="card" aria-hidden="true">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <div>
+                                <div style="font-weight:700">Design System</div>
+                                <div style="font-size:13px;color:var(--muted)">Component library for UI consistency</div>
+                            </div>
+                            <div style="background:#081224;padding:8px;border-radius:8px;font-size:13px;color:var(--muted)">React • TS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="card profile" aria-label="Profile card">
+                <div class="avatar" aria-hidden="true">JD</div>
+                <div style="font-weight:700">John Doe</div>
+                <div class="meta">Based in City, Country • Open to work</div>
+
+                <div style="display:flex;gap:8px;margin-top:10px">
+                    <a href="#" title="GitHub" style="color:var(--muted);text-decoration:none">
+                        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.66 7.66 0 012.01-.27c.68 0 1.36.09 2.01.27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.19 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+                    </a>
+                    <a href="#" title="LinkedIn" style="color:var(--muted);text-decoration:none">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7 0h4.78v2.22h.07c.67-1.27 2.31-2.61 4.76-2.61C22.63 7.61 24 10.07 24 13.88V24h-5v-9.16c0-2.18-.04-5-3.05-5-3.05 0-3.52 2.38-3.52 4.83V24H7V8z"/></svg>
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+        <section id="projects" class="card">
+            <h2 style="margin-top:0">Projects</h2>
+            <div class="projects" role="list">
+                <article class="project" role="listitem">
+                    <h3>Portfolio Website</h3>
+                    <p>Personal website built with minimal CSS and semantic HTML. Fast and responsive.</p>
+                </article>
+
+                <article class="project" role="listitem">
+                    <h3>Design System</h3>
+                    <p>Reusable React components with accessibility and tokenized theming.</p>
+                </article>
+
+                <article class="project" role="listitem">
+                    <h3>E-commerce UI</h3>
+                    <p>Product listing and checkout UI built with focus on performance and UX.</p>
+                </article>
+
+                <article class="project" role="listitem">
+                    <h3>Open-source Tooling</h3>
+                    <p>CLI utilities and build helpers to streamline developer workflows.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="two-col">
+            <section id="skills" class="card">
+                <h2 style="margin-top:0">Skills</h2>
+                <ul class="skills" style="list-style:none;padding:0;margin:0">
+                    <li>
+                        <div style="flex:1">HTML & CSS</div>
+                        <div style="width:80px;text-align:right;color:var(--muted)">95%</div>
+                        <div style="width:100%;grid-column:'1/-1'">
+                            <div class="bar" aria-hidden="true"><i style="width:95%"></i></div>
+                        </div>
+                    </li>
+                    <li>
+                        <div style="flex:1">JavaScript</div>
+                        <div style="width:80px;text-align:right;color:var(--muted)">88%</div>
+                        <div class="bar" aria-hidden="true"><i style="width:88%"></i></div>
+                    </li>
+                    <li>
+                        <div style="flex:1">React</div>
+                        <div style="width:80px;text-align:right;color:var(--muted)">85%</div>
+                        <div class="bar" aria-hidden="true"><i style="width:85%"></i></div>
+                    </li>
+                    <li>
+                        <div style="flex:1">TypeScript</div>
+                        <div style="width:80px;text-align:right;color:var(--muted)">70%</div>
+                        <div class="bar" aria-hidden="true"><i style="width:70%"></i></div>
+                    </li>
+                </ul>
+            </section>
+
+            <aside id="contact" class="card">
+                <h2 style="margin-top:0">Contact</h2>
+                <form onsubmit="handleSubmit(event)" novalidate>
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your name" required>
+
+                    <label for="email" style="margin-top:10px">Email</label>
+                    <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+                    <label for="message" style="margin-top:10px">Message</label>
+                    <textarea id="message" name="message" placeholder="Short message"></textarea>
+
+                    <div style="margin-top:12px;display:flex;gap:8px">
+                        <button type="submit" class="btn primary">Send message</button>
+                        <button type="reset" class="btn outline">Reset</button>
+                    </div>
+                </form>
+            </aside>
+        </div>
+
+        <footer>
+            Built with care • <span id="year"></span> • <a href="#" style="color:var(--muted);text-decoration:none">Privacy</a>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function handleSubmit(e){
+            e.preventDefault();
+            const name = e.target.name.value.trim();
+            const email = e.target.email.value.trim();
+            if(!name || !email){
+                alert('Please provide name and email.');
+                return;
+            }
+            // Simple client-side confirmation (replace with real submit)
+            alert('Thanks, ' + name + '! Message received.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html></a>
